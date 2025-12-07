@@ -9,7 +9,13 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#ffbd5a",
+        secondary: "#0b2d65",
+        accent: "#510069",
+      },
+    },
   },
   plugins: [],
 };

@@ -125,17 +125,11 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full bg-background text-foreground p-4 text-center">
-      <Image
-        src="/assets/oldben.png"
-        alt="Old Ben"
-        width={200}
-        height={200}
-        className="mb-4" // Removed rounded-full
-      />
-      <h1 className="text-4xl font-permanent-marker mb-2">Benjamin's 25th Birthday</h1>
-      <p className="text-lg font-manrope italic">the frontal lobe develops.</p>
-      <p className="text-lg font-manrope italic mb-8">The scavenger hunt begins.</p>
+    <div className="flex flex-col items-center h-full bg-background text-foreground p-4 pt-16 text-center">
+
+      <h1 className="text-4xl font-permanent-marker mb-16">Scavenger hunt</h1>
+
+
 
       {rejoinInfo ? (
         <div className="w-full max-w-sm space-y-4">
