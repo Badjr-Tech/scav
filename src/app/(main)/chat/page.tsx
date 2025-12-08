@@ -147,11 +147,15 @@ export default function ChatPage() {
     let filterString = '';
 
     if (!isAdminOrJudge) {
-      if (localGameId) {
-        channelName = `chat_messages_game_${localGameId}`;
-        filterString = `game_id=eq.${localGameId}&team_id=is.null`;
+      if (localGameId && localTeamId) {
+        channelName = `chat_messages_player_game_${localGameId}_team_${localTeamId}`;
+        if (activeTab === "game") {
+          filterString = `game_id=eq.${localGameId}&team_id=is.null`;
+        } else if (activeTab === "team") {
+          filterString = `game_id=eq.${localGameId}&team_id=eq.${localTeamId}`;
+        }
       } else {
-        // If no localGameId for a player, don't subscribe
+        // If no localGameId or localTeamId for a player, don't subscribe
         return;
       }
     } else { // Admin/Judge
@@ -194,8 +198,12 @@ export default function ChatPage() {
         .order('created_at', { ascending: true });
 
       if (!isAdminOrJudge) {
-        if (localGameId) {
-          query = query.eq('game_id', localGameId).is('team_id', null);
+        if (localGameId && localTeamId) {
+          if (activeTab === "game") {
+            query = query.eq('game_id', localGameId).is('team_id', null);
+          } else if (activeTab === "team") {
+            query = query.eq('game_id', localGameId).eq('team_id', localTeamId);
+          }
         } else {
           setChatMessages([]);
           return;
@@ -228,7 +236,7 @@ export default function ChatPage() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [localGameId, "game", session, selectedAdminGameId, selectedTeamForAdminChat]);
+  }, [localGameId, activeTab, session, selectedAdminGameId, selectedTeamForAdminChat, localTeamId]);
 
             // New useEffect for assigning unique icons
 
@@ -628,7 +636,11 @@ export default function ChatPage() {
           currentTeamId = null;
         }
       } else { // Player
-        currentTeamId = null; // Players only send to game chat (teamId is null)
+        if (activeTab === "game") {
+          currentTeamId = null; // Players send to game chat (teamId is null)
+        } else if (activeTab === "team") {
+          currentTeamId = localTeamId; // Players send to team chat
+        }
       }
 
       if (!senderId || !senderName || !currentGameId) {
@@ -832,12 +844,23 @@ export default function ChatPage() {
           <div className="flex">
             <button
               className={`flex-1 py-3 text-center font-bold ${
-                "game" === "game"
+                activeTab === "game"
                   ? "border-b-2 border-primary text-primary"
                   : "text-gray-500"
               }`}
+              onClick={() => setActiveTab("game")}
             >
               Game Chat
+            </button>
+            <button
+              className={`flex-1 py-3 text-center font-bold ${
+                activeTab === "team"
+                  ? "border-b-2 border-primary text-primary"
+                  : "text-gray-500"
+              }`}
+              onClick={() => setActiveTab("team")}
+            >
+              Team Chat
             </button>
           </div>
         </div>

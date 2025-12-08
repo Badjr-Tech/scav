@@ -75,15 +75,31 @@ export default function AdminDashboardPage() {
     <div className="flex min-h-screen flex-col items-center p-24">
       <h1 className="text-4xl font-bold mb-8 font-permanent-marker">Admin Dashboard</h1>
 
-      <div className="mb-8">
-        <Image
-          src="/assets/benfunnyhs.jpg"
-          alt="Ben Funny"
-          width={500}
-          height={300}
-          className="rounded-lg shadow-md"
-        />
+      <div className="w-full max-w-6xl mb-8 text-left">
+        <h2 className="text-2xl font-bold mb-4">Platform Overview</h2>
+        <p className="mb-2">This platform supports two primary user types:</p>
+        <ul className="list-disc list-inside mb-4">
+          <li><strong>Players:</strong> Participate in scavenger hunts by validating game codes, joining teams, submitting answers, and communicating via game-wide or team-specific chat.</li>
+          <li><strong>Admins/Judges:</strong> Oversee games, manage users, teams, questions, and submissions. They can grade submissions, award points, and monitor chat communications.</li>
+        </ul>
+        <h3 className="text-xl font-bold mb-2">Key Functionality:</h3>
+        <ul className="list-disc list-inside mb-4">
+          <li><strong>Game Management:</strong> Create, configure, and manage multiple scavenger hunt games.</li>
+          <li><strong>User & Team Management:</strong> Administer player accounts and team assignments.</li>
+          <li><strong>Question & Submission Handling:</strong> Define questions, receive player submissions (text and photo), and facilitate grading.</li>
+          <li><strong>Real-time Chat:</strong> Players can communicate within their game or team, while admins can monitor and participate in chats.</li>
+          <li><strong>Scoring & Leaderboards:</strong> Track points, grade submissions, and display game scores.</li>
+        </ul>
+        <h3 className="text-xl font-bold mb-2">Platform Capabilities:</h3>
+        <ul className="list-disc list-inside mb-4">
+          <li><strong>Scalable Architecture:</strong> Built with Next.js, Drizzle ORM, and Supabase for robust performance.</li>
+          <li><strong>Real-time Updates:</strong> Utilizes Supabase Realtime for instant chat and submission updates.</li>
+          <li><strong>Authentication:</strong> Secure user authentication for both players and administrators.</li>
+          <li><strong>Responsive Design:</strong> Optimized for various devices and screen sizes.</li>
+        </ul>
       </div>
+
+
       <div className="w-full max-w-6xl mb-8">
         <label htmlFor="game-select" className="block text-lg font-medium mb-2">
           Select a game:
